@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Me</title>
+  <style>
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body {
+  margin: 0;
+  padding: 0;
+  font-family: 'Poppins', sans-serif;
+  height:100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background:linear-gradient(135deg, #020202, #3e3e91, #0b0e0e);
+  background-size: 400% 400%;
+  animation: gradientShift 8s ease infinite;
+}
+@keyframes gradientShift {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.container {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+  padding: 20px;
+}
+
+.card {
+  background: #fff;
+  border-radius: 20px;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+  max-width: 800px;
+  padding: 40px;
+  text-align: center;
+  opacity: 0;
+  transform: translateY(40px) scale(0.95);
+  animation: fadeSlideIn 1s ease forwards;
+  transition: transform 0.4s ease, box-shadow 0.4s ease;
+}
+
+/* Load-in Animation */
+@keyframes fadeSlideIn {
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* Hover effect */
+.card:hover {
+  transform: scale(1.03);
+  box-shadow: 0 15px 35px rgba(0, 0, 0, 0.25);
+}
+
+.card h1 {
+  font-size: 2rem;
+  margin-bottom: 10px;
+  color: #222;
+}
+
+.card h2 {
+  font-size: 1.2rem;
+  font-weight: 500;
+  margin-bottom: 20px;
+  color: #666;
+}
+
+.card p {
+  font-size: 1rem;
+  line-height: 1.8;
+  margin-bottom: 30px;
+  color: #333;
+}
+
+/* Navbar */
+header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  background: rgb(48, 48, 42);
+  backdrop-filter: blur(8px);
+  padding: 15px 50px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  z-index: 1000;
+}
+header h2 { color: #ffffff; font-weight: 700; }
+nav a {
+  margin: 0 15px;
+  color: #fff;
+  font-weight: 500;
+  transition: color 0.3s;
+}
+nav a:hover { color: #81c70f; }
+  </style>
+</head>
+<body>
+<header>
+  <h2>Alfred Joseph Shaju</h2>
+  <nav>
+    <a href="index.html">Home</a>
+    <a href="About.html">About</a>
+    <a href="Contact.html">Contact</a>
+    <a href="Projects.html">Project</a>
+  </nav>
+</header>
+
+<div class="container">
+  <div class="card">
+   <u><h1>About Me</h1></u>
+    <h2>Hi 👋</h2>
+    <p>
+      My name is Alfred Joseph Shaju, and I am a 20-year-old computer science student currently in my third year of study. 
+      I am passionate about technology and have a strong dream of becoming a Full Stack Web Developer. To achieve this goal, 
+      I am constantly working on improving my coding skills and building small projects that help me learn and grow. 
+      As part of my journey, I have started exploring web development, and this website is one of my very first simple projects 
+      created using HTML, CSS, and JavaScript. I am excited to continue learning, experimenting, and creating as I work 
+      towards becoming a skilled developer.
+    </p>
+  </div>
+</div>
+</body>
+</html>

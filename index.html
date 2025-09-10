@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Alfred Portfolio</title>
+  <style>
+    /* Reset */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: "Poppins", sans-serif;
+      background: #0f0f0f;
+      color: #fff;
+      overflow-x: hidden;
+    }
+    a { text-decoration: none; color: inherit; }
+
+    /* Navbar */
+    header {
+      position: fixed;
+      width: 100%;
+      background: rgb(48, 48, 42);
+      backdrop-filter: blur(8px);
+      padding: 15px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+    }
+    header h2 { color: #ffffff; font-weight: 700; }
+    nav a {
+      margin: 0 15px;
+      color: #fff;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    nav a:hover { color: #81c70f; }
+
+    /* Hero Section */
+    .hero {
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      flex-direction: column;
+      text-align: center;
+      background: linear-gradient(135deg, #020202, #3e3e91, #0b0e0e);
+      background-size: 300% 300%;
+      animation: gradientShift 8s ease infinite;
+      padding: 0 20px;
+    }
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+    .hero h1 {
+      font-size: 3.5rem;
+      animation: fadeInDown 1.5s ease;
+    }
+    .hero p {
+      font-size: 1.3rem;
+      margin: 20px 0;
+      animation: fadeInUp 2s ease;
+    }
+    .btn {
+      padding: 12px 30px;
+      background: #fff;
+      color: #000;
+      border-radius: 30px;
+      font-weight: 600;
+      transition: 0.3s;
+      animation: fadeIn 2.5s ease;
+    }
+    .btn:hover {
+      background: #ff4ecd;
+      color: #fff;
+      transform: scale(1.05);
+    }
+
+    /* Keyframes for Animations */
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeInUp {
+      from { opacity: 0; transform: translateY(50px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    @keyframes fadeIn {
+      from { opacity: 0; }
+      to { opacity: 1; }
+    }
+
+    /* Sections */
+    section {
+      padding: 100px 50px;
+      max-width: 1100px;
+      margin: auto;
+    }
+    section h2 {
+      text-align: center;
+      font-size: 2.8rem;
+      margin-bottom: 40px;
+      color: #2d95d1;
+      position: relative;
+    }
+    section h2::after {
+      content: "";
+      display: block;
+      width: 80px;
+      height: 4px;
+      background: #6a5af9;
+      margin: 10px auto 0;
+      border-radius: 2px;
+    }
+
+    /* Skills */
+    .skills {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+      gap: 20px;
+    }
+    .skill {
+      background: linear-gradient(135deg, #6a5af9, #00e0ff);
+      padding: 25px;
+      border-radius: 15px;
+      text-align: center;
+      font-weight: bold;
+      font-size: 1.1rem;
+      box-shadow: 0 4px 15px rgba(0,0,0,0.4);
+      transition: transform 0.4s, background 0.4s;
+    }
+    .skill:hover {
+      transform: translateY(-10px) scale(1.05);
+      background: linear-gradient(135deg, #ff4ecd, #6a5af9);
+    }
+
+    /* Contact */
+    .contact {
+      text-align: center;
+    }
+    .contact p { margin: 12px 0; font-size: 1.1rem; }
+    .contact a {
+      color: #00e0ff;
+      font-weight: bold;
+      transition: color 0.3s;
+    }
+    .contact a:hover { color: #ff4ecd; }
+
+    /* Footer */
+    footer {
+      text-align: center;
+      background: #111;
+      color: #aaa;
+      padding: 20px;
+      margin-top: 40px;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navbar -->
+  <header>
+    <h2>Alfred Joseph Shaju</h2>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="About.html">About</a>
+      <a href="Contact.html">Contact</a>
+      <a href="Projects.html">Project</a>
+    </nav>
+  </header>
+
+  <!-- Hero -->
+  <section class="hero" id="home">
+    <h1>Alfred WEB</h1>
+    <p>A Creative Front-End Developer & Designer</p>
+    <a href="#contact" class="btn">Get in Touch</a>
+  </section>
+  <!-- Contact -->
+  <section id="contact">
+    <h2>Small Introduction</h2>
+    <div class="contact">
+      <p>My name is Alfred Joseph Shaju, and I am a 20-year-old computer science student currently 
+        in my third year of study. I am passionate about technology and have a strong dream of becoming 
+        a Full Stack Web Developer. </p>
+      
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>© 2025 AlfredJosephShaju | AlfredWEB</p>
+  </footer>
+
+</body>
+</html>

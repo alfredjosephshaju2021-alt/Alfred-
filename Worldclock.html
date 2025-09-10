@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>World Clock</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #0f0f0f, #1c1f3a, #0a0a0a);
+      color: #fff;
+    }
+
+    /* Heading */
+    h1 {
+      font-size: 2.5rem;
+      margin-bottom: 25px;
+      background-image: linear-gradient(90deg, #ffffff, #ffffff);
+      background-clip: text;
+      color: transparent;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      text-align: center;
+      animation: glow 2s ease-in-out infinite alternate;
+    }
+
+    @keyframes glow {
+      from { text-shadow: 0 0 10px rgba(255,106,0,0.6), 0 0 20px rgba(238,9,121,0.6); }
+      to { text-shadow: 0 0 20px rgba(255,106,0,0.9), 0 0 40px rgba(238,9,121,0.9); }
+    }
+
+    /* Clock Container */
+    .clock-container {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      align-items: center;
+    }
+
+    .clock {
+      background: rgba(255,255,255,0.05);
+      border: 1px solid rgba(255,255,255,0.1);
+      border-radius: 18px;
+      padding: 20px 40px;
+      font-size: 2rem;
+      text-align: center;
+      box-shadow: 0 10px 30px rgba(0,0,0,.5);
+      min-width: 260px;
+      transition: transform .3s ease, box-shadow .3s ease;
+    }
+
+    .clock:hover {
+      transform: translateY(-5px) scale(1.03);
+      box-shadow: 0 15px 35px rgba(0,0,0,.6);
+    }
+
+    .city {
+      font-size: 1rem;
+      margin-bottom: 8px;
+      opacity: 0.8;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+    /* Floating Projects Button (Rectangle) */
+    .projects-btn {
+      position: fixed;
+      bottom: 25px;
+      right: 25px;
+      background: linear-gradient(135deg,#6a5af9,#00e0ff);
+      color: #fff;
+      border: none;
+      border-radius: 12px;
+      padding: 14px 26px;
+      font-size: 1rem;
+      font-weight: 600;
+      cursor: pointer;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.4);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      text-decoration: none;
+    }
+
+    .projects-btn:hover {
+      transform: translateY(-4px) scale(1.05);
+      box-shadow: 0 10px 30px rgba(0,224,255,0.7);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Heading -->
+  <h1>World Clock</h1>
+
+  <div class="clock-container">
+    <!-- Local Time -->
+    <div class="clock">
+      <div class="city">India</div>
+      <div id="local"></div>
+    </div>
+
+    <!-- New York -->
+    <div class="clock">
+      <div class="city">New York</div>
+      <div id="newyork"></div>
+    </div>
+
+    <!-- London -->
+    <div class="clock">
+      <div class="city">London</div>
+      <div id="london"></div>
+    </div>
+
+    <!-- Tokyo -->
+    <div class="clock">
+      <div class="city">Tokyo</div>
+      <div id="tokyo"></div>
+    </div>
+  </div>
+
+  <script>
+    function updateClocks() {
+      const options = { hour: '2-digit', minute: '2-digit', second: '2-digit' };
+
+      document.getElementById('local').textContent =
+        new Date().toLocaleTimeString([], options);
+
+      document.getElementById('newyork').textContent =
+        new Date().toLocaleTimeString('en-US', { ...options, timeZone: 'America/New_York' });
+
+      document.getElementById('london').textContent =
+        new Date().toLocaleTimeString('en-GB', { ...options, timeZone: 'Europe/London' });
+
+      document.getElementById('tokyo').textContent =
+        new Date().toLocaleTimeString('ja-JP', { ...options, timeZone: 'Asia/Tokyo' });
+    }
+
+    setInterval(updateClocks, 1000);
+    updateClocks();
+  </script>
+  <!-- Floating Projects Button -->
+  <a href="Projects.html" class="projects-btn">⬅ Back</a>
+</body>
+</html>

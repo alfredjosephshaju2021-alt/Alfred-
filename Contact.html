@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Contact</title>
+  <style>
+    /* Reset */
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    /* Animated background */
+    body {
+      font-family: 'Poppins', sans-serif;
+      height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      background: linear-gradient(135deg, #020202, #3e3e91, #0b0e0e);
+      background-size: 400% 400%;
+      animation: gradientShift 8s ease infinite;
+      color: #e6eef8;
+    }
+
+    @keyframes gradientShift {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    #contact {
+      max-width: 900px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    #contact h2 {
+      font-size: 2rem;
+      margin-bottom: 18px;
+      letter-spacing: 1px;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 18px;
+    }
+
+    .contact-card {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 18px;
+      border-radius: 14px;
+      background: rgba(0, 0, 0, 0.5);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      text-decoration: none;
+      color: #e6eef8;
+      position: relative;
+      transform: translateY(18px) scale(0.98);
+      opacity: 0;
+      transition: transform .35s, background .25s;
+    }
+
+    .contact-card img {
+      width: 48px;
+      height: 48px;
+      flex: 0 0 48px;
+      object-fit: contain;
+      transition: transform .25s ease;
+    }
+
+    .contact-card .label {
+      font-weight: 600;
+      font-size: 1rem;
+    }
+
+    /* Hover effects */
+    .contact-card:hover {
+      transform: translateY(0) scale(1.05);
+      background: rgba(255, 255, 255, 0.08);
+    }
+
+    .contact-card:hover img {
+      transform: translateY(-6px) rotate(-6deg);
+    }
+
+    /* Glow underline */
+    .contact-card::after {
+      content: "";
+      position: absolute;
+      left: 18px;
+      right: 18px;
+      bottom: 10px;
+      height: 4px;
+      border-radius: 4px;
+      background: linear-gradient(90deg, #6a5af9, #00e0ff);
+      opacity: 0;
+      transform: scaleX(.6);
+      transition: opacity .25s, transform .25s;
+    }
+
+    .contact-card:hover::after {
+      opacity: 1;
+      transform: scaleX(1);
+    }
+
+    /* Entrance animation */
+    @keyframes popIn {
+      0% { transform: translateY(18px) scale(.98); opacity: 0; filter: blur(6px); }
+      60% { transform: translateY(-6px) scale(1.01); opacity: 1; filter: blur(0); }
+      100% { transform: translateY(0) scale(1); opacity: 1; }
+    }
+
+    .contact-card { animation: popIn .7s forwards; }
+    .contact-card:nth-child(1){ animation-delay: .12s; }
+    .contact-card:nth-child(2){ animation-delay: .22s; }
+    .contact-card:nth-child(3){ animation-delay: .32s; }
+     /* Navbar */
+    header {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      background: rgb(48, 48, 42);
+      backdrop-filter: blur(8px);
+      padding: 15px 50px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 1000;
+    }
+    header h2 { color: #ffffff; font-weight: 700; }
+    nav a {
+      margin: 0 15px;
+      color: #fff;
+      font-weight: 500;
+      transition: color 0.3s;
+    }
+    nav a:hover { color: #81c70f; }
+    
+
+    </style>
+    </head>
+    <body>
+<header>
+    <h2>Alfred Joseph Shaju</h2>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="About.html">About</a>
+      <a href="Contact.html">Contact</a>
+      <a href="Projects.html">Project</a>
+    </nav>
+  </header>
+</head>
+<body>
+
+<section id="contact">
+  <h2>Contact Me</h2>
+  <div class="contact-grid">
+
+    <!-- Instagram -->
+    <a class="contact-card" href="https://www.instagram.com/alfred_____js/?hl=en" target="_blank" aria-label="Instagram">
+      <img src="insta.png" alt="Instagram Logo">
+      <span class="label">Instagram</span>
+    </a>
+
+    <!-- LinkedIn -->
+    <a class="contact-card" href="https://www.linkedin.com/in/alfred-joseph-shaju-aa327a354/" target="_blank" aria-label="LinkedIn">
+      <img src="link.png" alt="LinkedIn Logo">
+      <span class="label">LinkedIn</span>
+    </a>
+
+    <!-- Email -->
+    <a class="contact-card" href="https://mail.google.com/mail/?view=cm&to=alfredjosephshaju2021@gmail.com" aria-label="Email">
+      <img src="mail.png" alt="Email Logo">
+      <span class="label">Email</span>
+    </a>
+
+  </div>
+</section>
+
+</body>
+</html>
+
